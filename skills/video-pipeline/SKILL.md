@@ -1,9 +1,11 @@
 ---
 name: video-pipeline
-description: One-stop pipeline. The user hands over one video file (a PS5 OBS recording, a raw recording, or a video downloaded from their own YouTube channel) and gets back everything ready to upload, made by chaining their other skills in order. /video-edit makes the YouTube 16:9 edit, Shorts/Reels in 9:16 use the /clipify moment-finding method, an optional voiceover comes from /faceless-vo-script plus /own-voice-render, and /video-packaging makes the thumbnails, titles, description and captions. Use when the user gives a video path and says "make everything", "full package", "YouTube and Shorts", "do the whole thing", "video-pipeline", or just pastes a video file with no other instruction.
+description: One-stop pipeline. The user hands over one video file (a PS5 OBS recording, a raw recording, or a video downloaded from their own YouTube channel) and gets back everything ready to upload, made by chaining their other skills in order. /video-edit makes the YouTube 16:9 edit, Shorts/Reels in 9:16 use the /clipify moment-finding method, an optional voiceover comes from /faceless-vo-script plus /own-voice-render, and /video-packaging makes the thumbnails, titles, description and captions. Use when the user gives a video path and says "make everything", "full package", "YouTube and Shorts", "do the whole thing", "video-pipeline", "edit a video for my channel", "edit this for my channel / Pushpstation", "make the episode", or just pastes a video file with no other instruction. This is the entry point for every channel edit.
 ---
 
 # video-pipeline
+
+**Read `references/channel-standard.md` first.** It is the single checklist for every channel edit (route, cuts, hook, brand intro/outro, transitions, sound, Shorts, title, thumbnail, gates, delivery), built from all the user's corrections. Where this file and the standard differ, the standard wins; `video-edit/RULES.md` wins over both.
 
 You run the user's existing skills in order on one video. Each skill keeps its own rules: **`video-edit` RULES.md overrides everything here on style, and every approval gate in a child skill stays.** This skill only decides the order, asks the questions once, and passes files between the steps.
 
@@ -37,6 +39,8 @@ Invoke it with the Skill tool (`video-edit`, `clipify`, `faceless-vo-script`, `o
 5. Create the job folder from `job.json` (`<video name> - pipeline\`) with `01-youtube\`, `02-shorts\`, `03-voice\`, `04-packaging\`, `LICENSE.md`, `checklist.md`. video-edit's own working folders (`video-edit\00-source` ... `06-renders`) go inside it.
 
 > **Gameplay pair shortcut:** a PS5 recording plus its `Vertical\` twin (same session) goes through `gameplay-longform-shorts`, which already contains Steps 1, 3 and 4 for that case.
+>
+> **Single horizontal story-game recording** (GTA 6 Ep 1 case): follow `references/channel-standard.md` sections 2-8 with `video-edit/scripts/gta6-ep1/` as the template (see its README.md). Whole episode kept, menus cut, original game sound, cold open + brand_wrap, Shorts clipped from the finished long video.
 
 ## Step 1: YouTube edit (`/video-edit`)
 
@@ -58,6 +62,8 @@ Copy the script and the voice files into `03-voice\`.
 
 ## Step 3: Shorts / Reels (9:16)
 
+Gameplay episodes: clip the Shorts out of the finished long video (same picture, original sound); never rebuild their audio (channel standard section 5).
+
 1. **Pick moments with the `clipify` method.** Use action mode for gameplay (transient peaks from goals, kills, crashes; scene changes from `vtc analyze-video`), dialogue mode for commentary (the transcript from step 1), or hybrid. Translate its macOS commands as video-edit says: `videotoolbox` → `cuda`/`h264_nvenc`, `/tmp` → the job folder, `python3` → the uv Python. Score each candidate on hook in the first 2 s, standalone clarity, payoff, and a usable vertical crop. Apply clipify's Shorts survival test (complete first thought, a turn, ends on a line, 20–55 s), give each a new first line scored with `clipify/scripts/hookscore.py`, 2 s of on-screen text in different words, and a loop point.
 2. **Show the candidate list** (start, end, why, proposed title), one more than the number asked for, and let the user pick. One AskUserQuestion with multiSelect.
 3. **Cut and reframe with `video-edit`'s Shorts rules:** under 60 s, one idea, hook → payoff → deliberate end, captions from `captions.py --vertical`, its own loudness check (-14 LUFS, TP ≤ -1.5).
@@ -68,7 +74,8 @@ Copy the script and the voice files into `03-voice\`.
 ## Step 4: Packaging (`/video-packaging`)
 
 Skip if the user chose "None". Invoke `video-packaging` once per deliverable it supports, always from the finished renders:
-- YouTube: one 1280x720 thumbnail from a real frame, 3 ranked titles, and a description that includes video-edit's chapters.
+- YouTube thumbnail for gameplay episodes: `viral-thumbnail`, bold layout (default). Other videos: `video-packaging`.
+- YouTube: 3 ranked titles and a description that includes video-edit's chapters, following the title rules in the channel standard section 6, shown in chat code blocks.
 - Each Short: a 1080x1920 cover only if asked, plus a caption for YouTube Shorts and one for Instagram Reels (one caption can serve both if the user prefers).
 
 Follow its rules: frames only, no generated people, and commit in Canva only after the user approves. Save into `04-packaging\`.
@@ -76,6 +83,7 @@ Follow its rules: frames only, no generated people, and commit in Canva only aft
 ## Step 5: Deliver
 
 1. Check every output with ffprobe: size, fps, one audio track, loudness. Re-export anything that fails a spec.
+   Then run the pre-post check in `~/.claude/skills/video-edit/references/prepost-check.md` on each final video, unless the child skill already did, and include its scores in step 4.
 2. Write `checklist.md`: each step, the skill used or skipped (with the reason), every file path, and the loudness numbers.
 3. Send the main files with SendUserFile: the YouTube master, the Shorts, and the thumbnail.
 4. End the reply the way `video-edit` does: file paths, loudness, the SnipSound license line, chapters ready to paste, then "Anything to change? Should it become a rule?". Corrections go through video-edit's change control.

@@ -19,3 +19,8 @@
 - During gameplay he looks sideways at the screen nearly always; the first recording's opening commentary (0-300 s) has the best front-facing frames.
 - Official art source: `store.playstation.com/concept/230079` (TLOU Part II Remastered). The images are Sony/Naughty Dog property.
 - Title lint (video-packaging `title.py`) flags the game name repeated on thumbnail and title; accepted on purpose for official-art thumbnails.
+
+# GTA 6 Ep 1 (2026-11-29), newest overrides older
+7. Classic layout on a dark cutscene frame (Lucia on the prison payphone, "GTA 6", PS5 + EP 1 chips, no face badge because no photo exists): "thumbnail is not good". Asked to research the top gaming channels and the most-viewed GTA 6 first videos on YouTube and copy that.
+8. Bold layout (bold.py): source 1:19:25.2 highway crash, Jason close-up from the boat cutscene (final 22:37.8) in a slanted volt-edged panel, "MY FIRST GTA EVER", "#1": accepted, "add to skill". Bold is now the default for gameplay episodes.
+9. No facecam in that recording and no face photo on disk: the panel used the game's lead character. Ask the user for a bright, front-facing photo for the next episode.

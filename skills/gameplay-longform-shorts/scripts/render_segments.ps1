@@ -7,7 +7,7 @@
 param([Parameter(Mandatory)][string]$Source,[Parameter(Mandatory)][string]$Segments,[Parameter(Mandatory)][string]$Audio,
       [Parameter(Mandatory)][string]$Out,[int]$Width=3840,[int]$Height=2160,[double]$SourceOffset=0,[switch]$Punch,
       [string]$TitlePng,[double]$TitleSeconds=2.85,[string]$OutroPng,[double]$OutroSeconds=0,[int]$Cq=21,
-      [string]$WorkDir=(Join-Path $env:TEMP "gls-render"))
+      [string]$WorkDir=(Join-Path $env:TEMP ("gls-render-" + [IO.Path]::GetFileNameWithoutExtension($Out))))  # per output: two runs sharing one WorkDir overwrite each other's segments
 $ErrorActionPreference='Stop'; New-Item -ItemType Directory -Force $WorkDir | Out-Null
 $rows=New-Object System.Collections.ArrayList
 foreach($l in Get-Content $Segments){ if($l.Trim()){ $p=$l.Trim().Split(' '); [void]$rows.Add(@([double]$p[0],[double]$p[1])) } }
@@ -32,6 +32,9 @@ for($i=0;$i -lt $n;$i++){
   $list += "file '$(($seg -replace '\\','/') -replace "'","'\''")'"  # concat demuxer quoting
 }
 Set-Content "$WorkDir\list.txt" $list -Encoding ascii
+Remove-Item -LiteralPath "$WorkDir\video.mp4" -ErrorAction SilentlyContinue  # a failed concat must never leave an earlier run's video to mux
 ffmpeg -y -v error -f concat -safe 0 -i "$WorkDir\list.txt" -c copy "$WorkDir\video.mp4"
+if($LASTEXITCODE){ throw "concat failed, see $WorkDir\list.txt" }
 ffmpeg -y -v error -i "$WorkDir\video.mp4" -i $Audio -map 0:v -map 1:a -c copy -movflags +faststart $Out
+if($LASTEXITCODE){ throw "mux with $Audio failed" }
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -of compact $Out

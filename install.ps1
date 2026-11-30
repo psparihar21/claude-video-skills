@@ -15,7 +15,8 @@ Write-Host "== Installing skills to $Target"
 foreach ($d in Get-ChildItem "$root\skills" -Directory) {
   $dest = Join-Path $Target $d.Name
   if (Test-Path $dest) { Write-Host "   updating $($d.Name)" } else { Write-Host "   adding   $($d.Name)" }
-  robocopy $d.FullName $dest /E /XD .venv __pycache__ /NFL /NDL /NJH /NJS | Out-Null
+  # /XO: never replace a newer installed file; the installed copies are where skills get edited
+  robocopy $d.FullName $dest /E /XO /XD .venv __pycache__ /NFL /NDL /NJH /NJS | Out-Null
 }
 
 if (-not $SkipDependencies) {

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en" data-composition-variables='[
-  {"id":"line1","type":"string","label":"Big line","default":"Full video"},
-  {"id":"line2","type":"string","label":"Second line","default":"on the channel"}
+  {"id":"line1","type":"string","label":"Big line","default":"Watch full video"},
+  {"id":"line2","type":"string","label":"Second line","default":"on YouTube"},
+  {"id":"goal","type":"string","label":"Channel-goal line under subscribe (empty = hidden)","default":""}
 ]'>
 <head>
   <meta charset="UTF-8" />
@@ -21,6 +22,8 @@
     #l2 { left: 100px; top: 1030px; height: 84px; font-size: 44px; background: var(--color-volt); color: var(--color-on-volt); box-shadow: 8px 8px 0 var(--color-shade); }
     #sub { left: 100px; top: 1190px; }
     #ring { position: absolute; inset: 0; overflow: visible; }
+    /* under the subscribe button, above the Shorts caption area */
+    #goal { position: absolute; left: 100px; top: 1350px; width: 800px; padding: 22px 28px; font-family: var(--font-display); font-weight: 900; font-size: 44px; line-height: 1.2; text-transform: uppercase; background: var(--color-ink); color: var(--color-shade); box-shadow: 10px 10px 0 var(--color-coral), 16px 16px 0 var(--color-shade); }
   </style>
 </head>
 <body>
@@ -30,9 +33,10 @@
         <div id="wall" class="wall"></div>
         <div id="mark" class="mark"></div>
         <div id="name-wrap"><div id="name" class="head extrude">Pushpstation</div></div>
-        <div id="l1-wrap"><div id="l1" class="head extrude" data-var-text="line1">Full video</div></div>
-        <div id="l2" class="tag" data-var-text="line2">on the channel</div>
+        <div id="l1-wrap"><div id="l1" class="head extrude" data-var-text="line1">Watch full video</div></div>
+        <div id="l2" class="tag" data-var-text="line2">on YouTube</div>
         <div id="sub" class="subscribe"></div>
+        <div id="goal" data-var-text="goal"></div>
       </div>
       <svg id="ring" aria-hidden="true" viewBox="0 0 1080 1920"><path id="ring-p" d="M0 0Z" /></svg>
     </div>
@@ -53,6 +57,8 @@
       charsIn(tl, "#l1", 0.48, 0.03);
       tagIn(tl, "#l2", 0.66);
       subscribeAnim(tl, "#sub", 0.75);
+      const goal = document.getElementById("goal");
+      if (goal.textContent.trim()) tagIn(tl, "#goal", 0.85); else goal.style.display = "none";
       window.__timelines["outro-short"] = tl;
     });
   </script>

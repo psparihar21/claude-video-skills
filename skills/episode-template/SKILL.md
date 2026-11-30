@@ -12,7 +12,7 @@ topic or game, genre, series/episode number if any, one real fact for the hook (
 
 ## Output (show in chat code blocks, English only)
 1. **3 titles**: `templates/titles.md` (universal formulas + genre lines), 55-80 chars.
-2. **Thumbnail brief**: one focal subject (real frame or official art, never generated), 0-3 words, face slot, chip (EP n / number / PS5). Copy `templates/thumb-brief.json`, run viral-thumbnail compose.py.
+2. **Thumbnail brief**: one focal subject (real frame or official art, never generated), 0-3 words, face slot, chip (EP n / number / PS5). Gameplay episodes: viral-thumbnail bold layout (`scripts/bold.py`, the default since 2026-11-29); `templates/thumb-brief.json` + compose.py only for the classic key-art look.
 3. **Hook outline**: `templates/hook.md`, with the promise paid inside 5 min (Shorts: inside 3 s).
 4. **Description + tags**: `templates/description.md`.
 5. Build with the other skills: script/VO (faceless-vo-script, own-voice-render), cut (video-edit, gameplay-longform-shorts, clipify), packaging (video-packaging), Shorts (poster-news-short).

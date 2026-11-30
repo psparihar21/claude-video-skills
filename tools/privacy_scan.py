@@ -37,8 +37,12 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
 BLOCKED_PATHS = re.compile(
     r"(?i)(^|/)(\.env(\.|$)|config\.json$|config\.backup\.json$|RULES\.local\.md$|channel/style-card\.md$)"
     r"|own-voice-render/voice/refs/.+\.(wav|txt)$|ps5-obs-setup/assets/known-good/|\.(pem|key|pfx|p12)$"
+    r"|\.(aac|m4a|mp3|flac|ogg)$|(^|/)\.hyperframes/"  # real voices; HyperFrames state holds local paths
 )
-ALLOWED_BLOCKED = {"skills/own-voice-render/voice/refs/README.md"}
+ALLOWED_BLOCKED = {"skills/own-voice-render/voice/refs/README.md",
+                   # Edge TTS example voices: synthetic, no real person
+                   "skills/faceless-vo-script/assets/examples/first-minute/07-voice.m4a",
+                   "skills/faceless-vo-script/assets/examples/ranked-push/07-voice.m4a"}
 # Third-party licence texts must ship verbatim (they carry the font foundry's public contact address).
 THIRD_PARTY_TEXT = re.compile(r"(^|/)fonts/OFL[^/]*\.txt$")
 TEXT_LIMIT = 2_000_000
@@ -93,6 +97,8 @@ def self_test() -> None:
     assert BLOCKED_PATHS.search("skills/own-voice-render/config.json")
     assert BLOCKED_PATHS.search("skills/own-voice-render/voice/refs/a.wav")
     assert not BLOCKED_PATHS.search("skills/own-voice-render/config.example.json")
+    assert BLOCKED_PATHS.search("examples/overcooked.aac") and BLOCKED_PATHS.search("x/take1.m4a")
+    assert not BLOCKED_PATHS.search("skills/video-edit/brand/sfx/intro_long.wav")  # synthesised tones stay allowed
     assert THIRD_PARTY_TEXT.search("skills/video-edit/brand/hf/fonts/OFL-Anton.txt")
     assert not THIRD_PARTY_TEXT.search("skills/video-edit/notes.txt")
     print("self-test ok")

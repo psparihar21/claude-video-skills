@@ -10,7 +10,7 @@ a number in analysis.json, or something the user said and the frames do not cont
   or "Before / after". Do not repeat the hook in it.
 - No emoji. No play button, view count, watermark, logo bug, or second caption bar.
 - Do not repeat the title word for word. The hook is the feeling. The title is the search phrase.
-- Hindi or Hinglish hooks are fine. Devanagari uses Nirmala UI Bold on Windows. Count the characters the same way.
+- **English only** (user rule, 2026-11-03): hooks, eyebrows, titles, descriptions and captions are always in English, even when the video is in Hindi or Hinglish. No Hinglish, no Devanagari. Mention the video's spoken language in the description line instead ("in Hindi").
 
 ## Titles: 3 options, ranked
 - Each under 60 characters. Count them.
@@ -70,6 +70,6 @@ Not affiliated with Rockstar Games.
 ## Delivery and research (user rules, 2026-10-23)
 - Show titles, descriptions and captions **in chat in code blocks**, one block per item. Never save them as a file or doc (a saved copy was deleted when the user said so).
 - Before writing, search the web for the game or product facts (developer, publisher, release date, subscription tier, what it is) and for hashtag norms. Web search gave no search-volume data, so say so and never promise virality.
-- Gaming long description: line 1 = game + platform + subscription + language; one line of facts; one line of what is in the video; the next video; chapters; a `Not affiliated with` line naming developer, publisher and platform owner; 3 hashtags. Examples are in `gameplay-longform-shorts/references/choices.md`.
-- Shorts: a Hinglish question title and an English title (#Shorts at the end), 2-3 hashtags. Instagram: hook in the first 125 characters, channel pointer, next video, 7 specific hashtags.
+- Gaming long description: line 1 = game + platform + subscription + spoken language ("in Hindi"); one line of facts; one line of what is in the video; the next video; chapters; a `Not affiliated with` line naming developer, publisher and platform owner; 3 hashtags. Examples are in `gameplay-longform-shorts/references/choices.md`.
+- Shorts: two English titles, one a question (#Shorts at the end), 2-3 hashtags. Instagram: hook in the first 125 characters, channel pointer, next video, 7 specific hashtags.
 - Tooling: write brief.json without a BOM (`[IO.File]::WriteAllText` with `UTF8Encoding($false)`), and never use a frame that shows a capture glitch (the vertical OBS file has a green bottom strip at times).
