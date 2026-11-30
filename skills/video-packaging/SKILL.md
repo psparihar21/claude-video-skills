@@ -64,6 +64,8 @@ measurement supports, and what you will not claim. The user's notes are claims. 
 frames, the frames win, and you say so in one sentence.
 
 ## 3. Copy
+**All packaging copy is in English only** (user rule, 2026-11-03): thumbnail hook and eyebrow, titles,
+YouTube description, Shorts and Instagram captions. This holds even when the video's voice is Hindi or Hinglish.
 Follow `references/copy.md`. The hook is 2–4 words, never more than 3 lines / 7 words / 18 characters per line, with
 no emoji. It complements the title and never repeats it. Write the eyebrow (≤ 4 words) only if it adds a fact,
 such as the format or duration. Over the limit means rewrite, never shrink.
@@ -115,8 +117,7 @@ What the renderer does:
 Exit codes:
 - **0:** passed. It wrote `<out>`, `<out>.report.json` and `<out>.preview.jpg`.
 - **2:** refused. The copy is over the limit, has emoji, names several platforms, or cannot fit at a size that
-  reads on a phone. Devanagari needing complex shaping is also refused when Pillow lacks raqm; use Hinglish or
-  Canva. Rewrite the hook; never loosen the rules.
+  reads on a phone. Devanagari needing complex shaping is also refused when Pillow lacks raqm (copy is English only anyway). Rewrite the hook; never loosen the rules.
 - **3:** an export check failed. Report it. Do not hand the file over.
 
 **Always open `<out>.preview.jpg` before handing over.** It shows the zones and phone-size tiles on light and dark

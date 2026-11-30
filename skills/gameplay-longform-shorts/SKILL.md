@@ -5,9 +5,22 @@ description: Turn one PS5 OBS session (a 16:9 recording plus the Aitum 9:16 reco
 
 # Gameplay long video + Short (Pushpstation)
 
+**Read `video-pipeline/references/channel-standard.md` first** (the one checklist for every channel edit, 2026-11-30). Where a step below conflicts with it (Shorts source, thumbnail, game audio), the standard wins.
+
 Finished example: `%USERPROFILE%\Videos\pipeline\MycoPunk-final` (long 4K, Short 4K, `packaging\` thumbnails). Read `references/choices.md` first: the user's decisions and corrections, in order. It overrides this file. `video-edit/RULES.md` overrides both.
 
 The files are the horizontal `PS5 <date>.mp4` (3 audio tracks: mix, game, mic) and `Vertical\PS5 Vertical <date>.mp4` (game on top, facecam below, same 3 tracks). They are two recordings of one session, not one cut from the other.
+
+## Story-game episode variant (read first when the game is a story game, e.g. The Last of Us)
+Added 2026-11-11 from TLOU2 Ep 1. For narrative games the user wants the **whole episode, nothing cut inside the gameplay**. Do NOT run `keep_list.py` on it (it removes quiet stretches and the user called that out). Remove only: settings and pause menus, loading screens, and replayed overlap. Steps:
+1. Contact sheets of both recordings (`fps=1/20` or `1/60`, `tile`) to find menus, the real start and the restart. The horizontal recordings can differ in resolution and fps (1080p60 vs 1440p30); render per source and join with `-c copy`.
+2. If the user restarted a scene, `scripts/find_join.py` gives the audio lag; verify with frames on both sides; join on a clean frame (no pause menu, no subtitle half-shown). Write the join into `edit-decision.md`.
+3. Check track 2 is game-only (subtract the mic if not, `video-edit/scripts/gta6-ep1/game_only.py`). Never separate or mute game music. `voice-enhance` the mic only if OBS RNNoise was off (DeepFilterNet, CPU, ~25 min for 90 min), mix with `mix_audio.ps1`, then `scripts/finalize_audio.sh` (the wide game dynamics left -15.7 LUFS / -1.0 dBTP after the first pass).
+4. Hook: 3 clips of ~2 s from the loudest real action (`scripts/action_peaks.py`, then look at frames), start before the peak. Then `brand_wrap.ps1` (sting after the hook, 15 s end screen). The hook is a teaser, it appears again later in the episode.
+5. Render with `scripts/build_episode_example.ps1` as the template. Preview first: a 720p stretch with hook + sting + the join; wait for "yes". 87 min of 4K took about 2 h 20 min total.
+6. Shorts (from 2026-11-25: clip them out of the FINISHED long video, original sound; the vertical file only if the user asks): pick clips from `action_peaks.py` + frames, 11-13 clips of 3-4 s, only real action (the calm ride and stealth clips made v1 "boring"), zoom-punch, brand short wrap, end card "Watch full video on YouTube". Vertical offset from `sync_offset.py` per recording.
+7. Packaging: `viral-thumbnail` bold layout for the YouTube thumbnail, `video-packaging` for the Shorts cover, copy in chat only (English), chapters verified on frames of the FINAL video (timeline after the hook and join).
+8. Cleanup after the user approves: delete the work folder and rejected versions with `Remove-Item -LiteralPath <folder> -Recurse -Force` (wildcards are blocked); never the originals.
 
 ## Workflow (in this order; the user's gates stay)
 
@@ -23,7 +36,8 @@ The files are the horizontal `PS5 <date>.mp4` (3 audio tracks: mix, game, mic) a
 10. **Render 4K.** `scripts/render_segments.ps1 -Source horizontal.mp4 -Segments keep.txt -Audio long.m4a -Out long-4K.mp4 -OutroPng cards\outro_long_4k.png -OutroSeconds 9`. For the Short: snap the chosen windows with `snap_cuts.py`, add a 3.5 s real-footage tail segment, then `-Source vertical.mp4 -SourceOffset 0.92 -Punch -TitlePng cards\title_short_4k.png -OutroPng cards\outro_short_4k.png -OutroSeconds 3.5` with `mix_audio.ps1 -FadeOut 3.2` (audio from the horizontal stems). Never one big filter graph: it ran out of memory at 4K.
 10b. **Brand (from 2026-10-29, replaces the old title and outro cards).** Render with neither `-TitlePng` nor `-OutroPng`, but keep the Short's 3.5 s real-footage tail. Then run `video-edit/brand/brand_wrap.ps1`: long with `-Mode long -IntroAt 4` (the end of the 4 s cold open) `-Note "<Game>" -Next "<next game>"`; Short with `-Mode short -Note "<Game>"`. Add `-Cuts` at section changes and `-SubAt` on the sign-off line. The poster key art can still be the first cut of the Short, under the "Now playing" panel. Pass `-Kind gameplay` (volt) for gameplay sessions. 4K HEVC in, 4K HEVC out.
 11. **Check.** ffprobe size/fps/streams, `ebur128=peak=true`, a contact sheet of frames (title card, a punch frame, middle, outro card at full size), `blackdetect`. Say that the sources are 1080p, so 4K is upscaled (lanczos + `cas 0.35`).
-12. **Packaging.** `video-packaging` for the thumbnail and Shorts cover (always from a final-video frame, not a glitch frame). Show titles, description and captions **in chat in code blocks**, not in a file; research the game and the hashtags first (`choices.md`).
+11b. **Pre-post check (from 2026-11-24).** Run `video-edit/references/prepost-check.md` on the long and the Short. Report scores and the one biggest fix; re-cut only on the user's yes.
+12. **Packaging.** `viral-thumbnail` (bold layout) for the YouTube thumbnail, `video-packaging` for the Shorts cover (always from a final-video frame, not a glitch frame). Show titles, description and captions **in chat in code blocks**, not in a file; research the game and the hashtags first (`choices.md`).
 13. **Clean up.** Copy the finals to `<pipeline>\<Game>-final\`, verify sizes, then delete the work folder (`Remove-Item -LiteralPath <folder> -Recurse -Force`; a wildcard on a folder path was refused). Never touch the original recordings.
 
 ## PowerShell traps seen here

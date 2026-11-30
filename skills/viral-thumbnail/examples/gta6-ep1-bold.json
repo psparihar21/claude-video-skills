@@ -1,0 +1,7 @@
+{
+  "art": "crash.png", "art_box": [520, 110, 2420, 1180], "out": "thumb.jpg",
+  "face": {"path": "face.png", "box": [1180, 120, 2120, 1230], "x": 960, "slant": 80, "edge": 12, "edge_color": "#d6ff3a"},
+  "title": [{"y": 14, "size": 104, "parts": [["MY ", "#ffffff"], ["FIRST GTA ", "#d6ff3a"], ["EVER", "#ffffff"]]}],
+  "number": {"text": "#1", "x": 34, "y": 470, "size": 220},
+  "extrude": ["#ff6246", 6]
+}

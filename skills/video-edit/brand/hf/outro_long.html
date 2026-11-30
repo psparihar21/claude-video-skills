@@ -2,7 +2,8 @@
 <html lang="en" data-composition-variables='[
   {"id":"left","type":"string","label":"Left slot label","default":"Watch next"},
   {"id":"right","type":"string","label":"Right slot label","default":"Best video"},
-  {"id":"next","type":"string","label":"Top-right note","default":"More gameplay soon"}
+  {"id":"next","type":"string","label":"Top-right note","default":"More gameplay soon"},
+  {"id":"goal","type":"string","label":"Channel-goal line, bottom left (empty = hidden)","default":""}
 ]'>
 <head>
   <meta charset="UTF-8" />
@@ -27,6 +28,8 @@
     #orbit .o { position: absolute; left: 175px; top: 175px; }
     #sub-btn { left: 1180px; top: 860px; height: 76px; font-size: 32px; background: transparent; border: 6px solid var(--color-coral); color: var(--color-ink); font-family: var(--font-display); font-weight: 900; text-transform: uppercase; }
     #ring-p { position: absolute; inset: 0; overflow: visible; }
+    /* free space under the left slot label, clear of the subscribe circle (x 760+) */
+    #goal { position: absolute; left: 135px; top: 700px; width: 560px; padding: 20px 26px; font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 1.2; text-transform: uppercase; background: var(--color-ink); color: var(--color-shade); box-shadow: 10px 10px 0 var(--color-coral), 16px 16px 0 var(--color-shade); }
   </style>
 </head>
 <body>
@@ -46,6 +49,7 @@
           <div class="o"></div><div class="o"></div><div class="o"></div><div class="o"></div>
         </div>
         <div id="sub-btn" class="tag">Subscribe</div>
+        <div id="goal" data-var-text="goal"></div>
       </div>
       <svg id="ring-p" aria-hidden="true" viewBox="0 0 1920 1080"><path id="edge" d="M0 0Z" /></svg>
     </div>
@@ -77,6 +81,8 @@
       tl.to(orbit, { s: 1, duration: 0.4, ease: "back.out(2)", onUpdate: place }, 1.3);
       tl.to(orbit, { a: Math.PI * 2, duration: 13.3, ease: "none", onUpdate: place }, 1.7);
       tagIn(tl, "#sub-btn", 1.45);
+      const goal = document.getElementById("goal");
+      if (goal.textContent.trim()) tagIn(tl, "#goal", 1.7); else goal.style.display = "none";
       [5, 10].forEach((t) => tl.to("#sub-btn", { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, t));
       window.__timelines["outro-long"] = tl;
     });

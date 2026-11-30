@@ -61,7 +61,7 @@ public static class Ps5ObsFix {
 '@
 try {
   if (-not ('Ps5ObsFix' -as [type])) { Add-Type -TypeDefinition $cs }
-  [Ps5ObsFix]::Unmute("{0.0.1.00000000}.{f7f1bc56-e206-4266-939f-a49dbe105dfc}")
+  [Ps5ObsFix]::Unmute("{0.0.1.00000000}.{4bc2e492-424d-4227-839d-c05521bffd2c}")
   Write-Output "UGREEN audio input unmuted at 100%"
 } catch { Write-Output "WARN  could not unmute the UGREEN input: $($_.Exception.Message)" }
 Write-Output "Done. Start OBS and run check.ps1."

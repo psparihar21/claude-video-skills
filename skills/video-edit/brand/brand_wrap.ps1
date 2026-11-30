@@ -24,6 +24,8 @@ param(
   [string]$Next = "More gameplay soon",   # long end screen, top right
   [string]$Right = "Best video",          # long end screen, right slot label
   [string]$Music = "",                    # long end screen bed (SnipSound file); default = muffled tail audio
+  [string]$Goal = "",                     # optional channel-goal line on the end card (long and short)
+  [double]$EndLen = 15,                   # long end screen seconds (YouTube end-screen elements need 5-20 s)
   [switch]$NoOutro                        # short only: the format already ends on its own outro scene
 )
 $ErrorActionPreference = "Continue"  # PS 5.1 turns native stderr into errors under Stop; exit codes are checked instead
@@ -61,12 +63,12 @@ $cutList = @($Cuts.Split(",") | Where-Object { $_.Trim() } | ForEach-Object { [d
 if ($Mode -eq "long") {
   Render "intro_long" @{ note = $Note; tag = $Tag; kind = $Kind } $gf
   Render "subscribe" @{} $gf
-  Render "outro_long" @{ next = $Next; right = $Right } 30   # 30 fps keeps the 15 s render quick; motion is slow
+  Render "outro_long" @{ next = $Next; right = $Right; goal = $Goal } 30   # 30 fps keeps the 15 s render quick; motion is slow
   $shapes = @("circle", "triangle", "cross", "square")  # each section cut gets the next shape in turn
   foreach ($s in ($shapes | Select-Object -First ([math]::Min(4, $cutList.Count)))) { Render "transition" @{ shape = $s } $gf; Move-Item (Join-Path $tmp "transition.mov") (Join-Path $tmp "transition-$s.mov") -Force }
 } else {
   Render "intro_short" @{ note = $Note; tag = $Tag; kind = $Kind } $gf
-  if (-not $NoOutro) { Render "outro_short" @{} $gf }
+  if (-not $NoOutro) { Render "outro_short" @{ goal = $Goal } $gf }
 }
 
 # --- composite
@@ -81,7 +83,7 @@ function Place($label, $v, $s, $t, $len) {
   $script:g += "[$($s):a]adelay=$([int]($t * 1000)):all=1[a$label]"; $script:mixes += "[a$label]"
 }
 if ($Mode -eq "long") {
-  $oStart = $dur - 0.42; $total = $oStart + 15
+  $oStart = $dur - 0.42; $total = $oStart + $EndLen
   if ($SubAt -lt 0) { $SubAt = [math]::Max(0, $dur - 6) }
   $g += "[0:v]tpad=stop_mode=clone:stop_duration=$(n ($total - $dur)),format=yuv420p[cur]"
   Place "i" (AddIn "$tmp\intro_long.mov") (AddIn "$sfx\intro_long.wav") $IntroAt 2.9
@@ -89,10 +91,10 @@ if ($Mode -eq "long") {
     Place "t$k" (AddIn "$tmp\transition-$($shapes[$k % 4]).mov") (AddIn "$sfx\transition.wav") ($cutList[$k] - 0.46) 1
   }
   Place "s" (AddIn "$tmp\subscribe.mov") (AddIn "$sfx\subscribe.wav") $SubAt 3.4
-  Place "o" (AddIn "$tmp\outro_long.mov") (AddIn "$sfx\outro_long.wav") $oStart 15
+  Place "o" (AddIn "$tmp\outro_long.mov") (AddIn "$sfx\outro_long.wav") $oStart $EndLen
   $g += "[cur]fade=t=out:st=$(n ($total - 0.6)):d=0.6,format=yuv420p[v]"
   # bed under the end screen: SnipSound music if given, else the last 15 s muffled
-  if ($Music) { $mi = AddIn $Music; $g += "[$($mi):a]atrim=0:15,asetpts=PTS-STARTPTS,loudnorm=I=-24:TP=-4,afade=t=in:d=0.6,afade=t=out:st=13.4:d=1.6,adelay=$([int]($dur * 1000)):all=1[bed]" }
+  if ($Music) { $mi = AddIn $Music; $g += "[$($mi):a]atrim=0:$(n $EndLen),asetpts=PTS-STARTPTS,loudnorm=I=-24:TP=-4,afade=t=in:d=0.6,afade=t=out:st=$(n ($EndLen - 1.6)):d=1.6,adelay=$([int]($dur * 1000)):all=1[bed]" }
   elseif ($hasA) { $ins += @("-ss", (n ([math]::Max(0, $dur - 15)))); $ti = AddIn $Video
     $g += "[$($ti):a]atrim=0:15,asetpts=PTS-STARTPTS,lowpass=f=700,volume=-14dB,afade=t=in:d=0.4,afade=t=out:st=12.5:d=2.5,adelay=$([int]($dur * 1000)):all=1[bed]" }
   else { $g += "anullsrc=r=48000:cl=stereo,atrim=0:1[bed]" }

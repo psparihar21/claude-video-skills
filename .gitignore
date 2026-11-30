@@ -16,3 +16,13 @@ cache/
 skills/ps5-obs-setup/assets/known-good/
 # synthesised brand sound effects (generated tones, no voice) are needed by brand_wrap.ps1
 !skills/video-edit/brand/sfx/*.wav
+# real voices (the user's own takes, friends on a phone recording) must never be published
+*.aac
+*.m4a
+*.mp3
+*.flac
+*.ogg
+# Edge TTS example voice tracks (synthetic, no real person) that the faceless-vo-script examples need
+!skills/faceless-vo-script/assets/examples/*/07-voice.m4a
+# HyperFrames render state (holds absolute local paths)
+.hyperframes/

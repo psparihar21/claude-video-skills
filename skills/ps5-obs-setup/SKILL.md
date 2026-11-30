@@ -20,8 +20,8 @@ PS5 HDMI -> UGREEN 25773 (HDMI in) -> HDMI out to the XV272K monitor. The user's
 | Profile / scene collection | "PS5 Gameplay" (`basic/profiles/PS5_Gameplay`) / "PS5" (`basic/scenes/PS5.json`), the defaults in `user.ini` |
 | Video | 1920x1080 canvas and output, 60 fps, NV12, Rec.709 partial, lanczos |
 | Card source | dshow "PS5 Capture Card (UGREEN)", 1920x1080, interval 166666, YUY2 (video_format 301), buffering off, **its own audio off (mixers 0, muted)** |
-| Game audio | WASAPI input "PS5 Game Audio (UGREEN)" on `Digital Audio Interface (UGREEN 25773)` = `{0.0.1.00000000}.{f7f1bc56-e206-4266-939f-a49dbe105dfc}`, tracks 1+2 (mixers 3). Filters: Gain -4 dB -> "Duck under mic" compressor (sidechain = Mic (fifine), ratio 6, threshold -32, attack 10, release 400) -> Limiter -2 dB |
-| Mic | global Mic/Aux "Mic (fifine)" = `{0.0.1.00000000}.{5a259633-ffa3-48fb-95f2-5513f22928cb}`, tracks 1+3 (mixers 5), fader 0 dB. Filters: Noise Suppression (RNNoise) -> Gain +8 dB -> Compressor 4:1 at -20 dB -> Limiter -1 dB |
+| Game audio | WASAPI input "PS5 Game Audio (UGREEN)" on `Digital Audio Interface (UGREEN 25773)` = `{0.0.1.00000000}.{4bc2e492-424d-4227-839d-c05521bffd2c}`, tracks 1+2 (mixers 3). Filters: Gain -4 dB -> "Duck under mic" compressor (sidechain = Mic (fifine), ratio 6, threshold -32, attack 10, release 400) -> Limiter -2 dB |
+| Mic | global Mic/Aux "Mic (fifine)" = `{0.0.1.00000000}.{6a9de049-857c-4989-a572-7d6bc04b5bf1}`, tracks 1+3 (mixers 5), fader 0 dB. Filters: Noise Suppression (RNNoise) -> Gain +8 dB -> Compressor 4:1 at -20 dB -> Limiter -1 dB |
 | Desktop audio | off (no laptop sounds in recordings) |
 | Recording | Advanced output, NVENC HEVC CQP 18 p5 hq, Hybrid MP4, tracks 1-3 (RecTracks=7): 1 Mix, 2 PS5 Game, 3 Mic, AAC 320 |
 | Files | `%USERPROFILE%\Videos\PS5 Recordings\PS5 YYYY-MM-DD hh-mm-ss.mp4`, about 10-14 GB per hour |

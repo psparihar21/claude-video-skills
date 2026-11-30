@@ -1,0 +1,12 @@
+﻿$ErrorActionPreference='Continue'
+$j="$env:USERPROFILE\Videos\pipeline\ps5-storage-nov10\work"; $g="$HOME\.claude\skills\gameplay-longform-shorts\scripts"
+$bed="$env:USERPROFILE\Videos\pipeline\free-ps5-short\music\jersey563.mp3"; $brand="$HOME\.claude\skills\video-edit\brand\brand_wrap.ps1"
+"== mix"; & "$g\mix_audio.ps1" -Game "$j\game_all.wav" -Mic "$j\mic_clean.wav" -Segments "$j\long.aseg" -Out "$j\long_nobed.m4a" -WorkDir "$j\mixL"
+& "$g\mix_audio.ps1" -Game "$j\game_all.wav" -Mic "$j\mic_clean.wav" -Segments "$j\short.aseg" -Out "$j\short_nobed.m4a" -FadeOut 3.2 -WorkDir "$j\mixS"
+& "$j\music.ps1" -Cut "$j\mixL\cut.wav" -Music $bed -Out "$j\long.m4a" -BedLufs -29 -Work "$j\mixL"
+& "$j\music.ps1" -Cut "$j\mixS\cut.wav" -Music $bed -Out "$j\short.m4a" -BedLufs -26 -Work "$j\mixS"
+"== render 4K"; & "$j\render.ps1" -Seg "$j\short.seg" -Audio "$j\short.m4a" -Out "$j\short-4k.mp4" -Mode short -K 2 -Codec hevc -Work "$j\rS4"
+& "$j\render.ps1" -Seg "$j\long.seg" -Audio "$j\long.m4a" -Out "$j\long-4k.mp4" -Mode long -K 2 -Codec hevc -Work "$j\rL4"
+"== brand"; & $brand -Video "$j\short-4k.mp4" -Mode short -Note "GTA 6" -Tag "PS5 download" -Kind news -Out "$j\..\GTA6-PS5-Download-Short-4K.mp4"
+& $brand -Video "$j\long-4k.mp4" -Mode long -IntroAt 6.55 -Note "GTA 6" -Tag "PS5 download" -Kind news -Cuts "94.89,167.63,228.57,295.57" -Next "More GTA 6 soon" -Music $bed -Out "$j\..\GTA6-PS5-Download-Long-4K.mp4"
+"== done"

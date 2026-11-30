@@ -101,6 +101,7 @@ The user records PS5 gameplay in OBS through a UGREEN 25773 card. Recording prob
 - **HUD:** FC 26 puts the clock and score at the top-right next to the facecam. Keep them readable in 16:9; in Shorts, crop or reposition them only if they carry the moment (a late goal).
 - **Deliver** with a single audio track (the new mix). Never ship a file with the 3 OBS tracks.
 
+- **"Edit a video for my channel" (any channel edit):** go through `video-pipeline` and its `references/channel-standard.md`; it chains this skill with the others.
 - **Long video + Short from a horizontal and a vertical recording of one session:** use the gameplay-longform-shorts skill (cut list from speech and action energy, sync offset, segment-wise 4K render, cards, mix, packaging, cleanup).
 
 ## Free of cost — always
@@ -208,6 +209,7 @@ video-edit/
 9. **Finish** in FFmpeg with CUDA decode and NVENC encode. Match the source frame rate; never retime 60 fps gameplay to 30. Measure, compare against the spec, and re-export on any failure.
 10. **Short** (when long form > 60 s): one self-contained idea, reframed to 9:16, its own captions (`--vertical`), its own loudness check.
 11. **Brand.** Run `brand/brand_wrap.ps1` on every final, long and Short (see "Pushpstation intro and outro"). The checklist names the `-IntroAt` used.
+12. **Pre-post check** (every final, long and Short): follow `references/prepost-check.md` (`scripts/prepost.py`): measure, look, score hook, pacing, visuals, audio, ending and CTA, name the one biggest fix. Change nothing until the user says yes.
 
 ## Delivery specs, measured, not estimated
 
@@ -278,3 +280,6 @@ When the user corrects an edit or says "remember this":
 - Update SKILL.md so the next run follows it.
 - Reply with the rule text and both file paths.
 - Delete a rule only when the user says to remove that rule.
+
+## Channel reference
+For "make it like Dattrax Plays" (title formulas, series pattern, long-episode length) read `~/.claude/skills/viral-thumbnail/references/dattrax-style.md`. It is from titles/thumbnails only, not from watching the videos.

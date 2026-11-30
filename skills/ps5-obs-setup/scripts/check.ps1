@@ -13,8 +13,8 @@ function Warn($m) { Write-Output "WARN  $m"; $script:warns++ }
 $obsDir  = "$env:APPDATA\obs-studio"
 $profDir = "$obsDir\basic\profiles\PS5_Gameplay"
 $scene   = "$obsDir\basic\scenes\PS5.json"
-$UgAudioId = "{0.0.1.00000000}.{f7f1bc56-e206-4266-939f-a49dbe105dfc}"
-$MicDeviceId      = "{0.0.1.00000000}.{5a259633-ffa3-48fb-95f2-5513f22928cb}"
+$UgAudioId = "{0.0.1.00000000}.{4bc2e492-424d-4227-839d-c05521bffd2c}"
+$MicDeviceId      = "{0.0.1.00000000}.{6a9de049-857c-4989-a572-7d6bc04b5bf1}"
 
 # --- OBS install and default profile
 $exe = "C:\Program Files\obs-studio\bin\64bit\obs64.exe"
