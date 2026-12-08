@@ -37,7 +37,7 @@ Always through the wrapper (right interpreter, UTF-8 mode):
 & "$env:USERPROFILE\.claude\skills\own-voice-render\ovr.ps1" <command> ...
 ```
 
-(`ovr.ps1` runs `scripts/ovr.py` with `<your-indicf5-env>/python.exe -X utf8`. Bare `python` is a Store stub on this machine and will not work.)
+(`ovr.ps1` runs `scripts/ovr.py` with `%USERPROFILE%/miniconda3/envs/indicf5/python.exe -X utf8`. Bare `python` is a Store stub on this machine and will not work.)
 
 | Command | Does |
 | --- | --- |

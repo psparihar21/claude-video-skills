@@ -1,4 +1,4 @@
-<#
+﻿<#
 Adds the Pushpstation pack (v4: cobalt, volt, coral and the four controller shapes) to a finished edit.
   long : 2.9 s sting at -IntroAt (where the cold-open hook ends), shape-burst transitions (circle, triangle, cross, square in turn) centred on each
          -Cuts time, a subscribe-click at -SubAt (default 6 s before the end), and a 15 s end screen
@@ -25,8 +25,12 @@ param(
   [string]$Right = "Best video",          # long end screen, right slot label
   [string]$Music = "",                    # long end screen bed (SnipSound file); default = muffled tail audio
   [string]$Goal = "",                     # optional channel-goal line on the end card (long and short)
+  [string]$Line1 = "Watch full video",    # short end card big line (a standalone Short: e.g. "Subscribe")
+  [string]$Line2 = "on YouTube",          # short end card second line
   [double]$EndLen = 15,                   # long end screen seconds (YouTube end-screen elements need 5-20 s)
-  [switch]$NoOutro                        # short only: the format already ends on its own outro scene
+  [double]$IntroShift = 0,               # short: move the "Now playing" panel down this many px (of 1920), to clear a title at the top
+  [switch]$NoOutro,                       # short only: the format already ends on its own outro scene
+  [switch]$NoIntro                        # short only: no "Now playing" panel (the clip already opens on its own title card)
 )
 $ErrorActionPreference = "Continue"  # PS 5.1 turns native stderr into errors under Stop; exit codes are checked instead
 if ($Mode -eq "long" -and $IntroAt -lt 0) { throw "-IntroAt is required for long videos: the second the cold-open hook ends." }
@@ -67,8 +71,8 @@ if ($Mode -eq "long") {
   $shapes = @("circle", "triangle", "cross", "square")  # each section cut gets the next shape in turn
   foreach ($s in ($shapes | Select-Object -First ([math]::Min(4, $cutList.Count)))) { Render "transition" @{ shape = $s } $gf; Move-Item (Join-Path $tmp "transition.mov") (Join-Path $tmp "transition-$s.mov") -Force }
 } else {
-  Render "intro_short" @{ note = $Note; tag = $Tag; kind = $Kind } $gf
-  if (-not $NoOutro) { Render "outro_short" @{ goal = $Goal } $gf }
+  if (-not $NoIntro) { Render "intro_short" @{ note = $Note; tag = $Tag; kind = $Kind; shift = $IntroShift } $gf }
+  if (-not $NoOutro) { Render "outro_short" @{ goal = $Goal; line1 = $Line1; line2 = $Line2 } $gf }
 }
 
 # --- composite
@@ -102,7 +106,7 @@ if ($Mode -eq "long") {
   $g += "[a0][bed]" + ($mixes -join "") + "amix=$($mixes.Count + 2):normalize=0:duration=first,atrim=0:$(n $total),afade=t=out:st=$(n ($total - 0.8)):d=0.8,alimiter=limit=0.79:level=disabled[a]"
 } else {
   $g += "[0:v]format=yuv420p[cur]"
-  Place "i" (AddIn "$tmp\intro_short.mov") (AddIn "$sfx\intro_short.wav") 0 2.6
+  if (-not $NoIntro) { Place "i" (AddIn "$tmp\intro_short.mov") (AddIn "$sfx\intro_short.wav") 0 2.6 }
   if (-not $NoOutro) { Place "o" (AddIn "$tmp\outro_short.mov") (AddIn "$sfx\outro_short.wav") ([math]::Max(0, $dur - 3.6)) 3.6 }
   $g += "[cur]format=yuv420p[v]"
   $g += "$ia[a0]"

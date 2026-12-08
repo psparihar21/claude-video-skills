@@ -1,0 +1,7 @@
+{
+  "art": "art.png", "art_box": [480, 0, 2560, 1170], "out": "thumbnail.jpg",
+  "face": {"path": "face.png", "box": [170, 130, 390, 500], "x": 960, "slant": 80, "edge": 12, "edge_color": "#d6ff3a"},
+  "title": [{"y": 14, "size": 104, "parts": [["GTA 6 ", "#ffffff"], ["MYTHS ", "#d6ff3a"], ["TESTED", "#ffffff"]]}],
+  "number": {"text": "38", "x": 34, "y": 470, "size": 220},
+  "extrude": ["#ff6246", 6]
+}

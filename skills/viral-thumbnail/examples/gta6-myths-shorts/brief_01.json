@@ -1,0 +1,83 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "art": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Myths\\work-shorts\\covers\\art_01.png",
+ "art_box": [
+  1292,
+  0,
+  2508,
+  2160
+ ],
+ "grade": [
+  1.12,
+  1.35,
+  1.2
+ ],
+ "cutout": {
+  "path": "%USERPROFILE%\\.claude\\skills\\viral-thumbnail\\assets\\me_gta_style.png",
+  "height": 0.5,
+  "bleed_right": 70,
+  "fade_left": 0.12,
+  "outline": 9,
+  "glow": "#ff3df0"
+ },
+ "title": [
+  {
+   "y": 210,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "GAS STATION",
+     "#ffffff"
+    ]
+   ]
+  },
+  {
+   "y": 387,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "EXPLODES?",
+     "#d6ff3a"
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "MYTH #10",
+   "at": [
+    300,
+    70
+   ],
+   "size": 64,
+   "color": "#111522",
+   "angle": -3
+  },
+  {
+   "text": "CONFIRMED",
+   "at": [
+    40,
+    640
+   ],
+   "size": 64,
+   "color": "#12a538",
+   "angle": -6
+  },
+  {
+   "text": "BUSTED",
+   "at": [
+    90,
+    790
+   ],
+   "size": 64,
+   "color": "#e8202a",
+   "angle": 7
+  }
+ ],
+ "out": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Myths\\UPLOAD\\Shorts\\covers\\cover-01-gas-station-explodes.jpg"
+}

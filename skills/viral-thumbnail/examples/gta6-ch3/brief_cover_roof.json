@@ -1,0 +1,63 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "art": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\work\\thumb\\v2\\cover_art_roof.png",
+ "art_box": [
+  1003,
+  0,
+  1813,
+  1440
+ ],
+ "grade": [
+  1.12,
+  1.35,
+  1.22
+ ],
+ "cutout": {
+  "path": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\work\\thumb\\v2\\pose_hawaii.png",
+  "height": 0.52,
+  "bleed_right": 70,
+  "fade_left": 0.1,
+  "outline": 9,
+  "glow": "#e8202a"
+ },
+ "title": [
+  {
+   "y": 200,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "CAR ON",
+     "#ffffff"
+    ]
+   ]
+  },
+  {
+   "y": 377,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "A ROOF?!",
+     "#d6ff3a"
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "GTA 6 CHAPTER 3",
+   "at": [
+    270,
+    64
+   ],
+   "size": 52,
+   "color": "#e8202a",
+   "angle": -3
+  }
+ ],
+ "out": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\UPLOAD\\Shorts\\Short 02 - highway to rooftop - cover.jpg"
+}

@@ -1,0 +1,6 @@
+{"art": "art_745.5.png", "art_box": [700, 285, 2380, 1230], "grade": [1.15, 1.4, 1.15],
+ "cutout": {"path": "baby_cut.png", "height": 0.8, "x": 0.01, "outline": 8, "glow": "#ff3df0"},
+ "title": [{"y": 22, "size": 128, "x": 470, "parts": [["BABY BRO", "#ffffff"]]},
+           {"y": 168, "size": 112, "x": 470, "parts": [["PLAYS ", "#ffffff"], ["GTA 6", "#d6ff3a"]]}],
+ "stamps": [{"text": "1ST TIME!", "at": [480, 480], "size": 66, "color": "#e8202a", "angle": -7}],
+ "out": "thumbnail.jpg"}

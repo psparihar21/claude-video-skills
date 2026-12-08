@@ -1,0 +1,63 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "art": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\work\\thumb\\v2\\cover_art_jeep.png",
+ "art_box": [
+  875,
+  0,
+  1685,
+  1440
+ ],
+ "grade": [
+  1.12,
+  1.35,
+  1.22
+ ],
+ "cutout": {
+  "path": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\work\\thumb\\v2\\pose_hawaii.png",
+  "height": 0.52,
+  "bleed_right": 70,
+  "fade_left": 0.1,
+  "outline": 9,
+  "glow": "#ff7a00"
+ },
+ "title": [
+  {
+   "y": 200,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "JEEP",
+     "#ffffff"
+    ]
+   ]
+  },
+  {
+   "y": 377,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "FLIPPED!",
+     "#d6ff3a"
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "GTA 6 CHAPTER 3",
+   "at": [
+    270,
+    64
+   ],
+   "size": 52,
+   "color": "#ff7a00",
+   "angle": -3
+  }
+ ],
+ "out": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\UPLOAD\\Shorts\\Short 11 - jeep flipped - cover.jpg"
+}

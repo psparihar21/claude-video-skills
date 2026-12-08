@@ -2,7 +2,7 @@
 """own-voice-render CLI: turn any skill's script into audio in the user's own cloned voice.
 
 Run with the indicf5 env's python in UTF-8 mode (see SKILL.md):
-  <your-indicf5-env>/python.exe -X utf8 ovr.py <command> ...
+  %USERPROFILE%/miniconda3/envs/indicf5/python.exe -X utf8 ovr.py <command> ...
 
 Commands: doctor | ingest | draft | set-deva | review | lint | render | candidates | lock | calibrate | lexicon | selftest
 Exit codes: 0 clean, 1 error/blocked, 2 rendered but cues need a human listen (QA flags), 3 timing overflow/collision.

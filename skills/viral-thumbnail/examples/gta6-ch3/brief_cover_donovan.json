@@ -1,0 +1,63 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "art": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\work\\thumb\\v2\\cover_art_donovan.png",
+ "art_box": [
+  875,
+  0,
+  1685,
+  1440
+ ],
+ "grade": [
+  1.12,
+  1.35,
+  1.22
+ ],
+ "cutout": {
+  "path": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\work\\thumb\\v2\\pose_gold_m.png",
+  "height": 0.52,
+  "bleed_right": 70,
+  "fade_left": 0,
+  "outline": 9,
+  "glow": "#12a538"
+ },
+ "title": [
+  {
+   "y": 200,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "LOSE THE",
+     "#ffffff"
+    ]
+   ]
+  },
+  {
+   "y": 377,
+   "size": 150,
+   "center": true,
+   "parts": [
+    [
+     "COPS",
+     "#d6ff3a"
+    ]
+   ]
+  }
+ ],
+ "stamps": [
+  {
+   "text": "GTA 6 CHAPTER 3",
+   "at": [
+    270,
+    64
+   ],
+   "size": 52,
+   "color": "#12a538",
+   "angle": -3
+  }
+ ],
+ "out": "%USERPROFILE%\\Videos\\pipeline\\GTA6-Ch3\\UPLOAD\\Shorts\\Short 12 - lose the cops - cover.jpg"
+}

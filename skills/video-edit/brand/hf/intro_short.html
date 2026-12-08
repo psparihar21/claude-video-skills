@@ -2,6 +2,7 @@
 <html lang="en" data-composition-variables='[
   {"id":"note","type":"string","label":"Game name","default":"PS5 Gameplay"},
   {"id":"tag","type":"string","label":"Tag","default":"PS5 gameplay"},
+  {"id":"shift","type":"number","label":"Move the panel down (px of 1920)","default":0},
   {"id":"kind","type":"enum","label":"Kind of video","default":"gameplay","options":[{"value":"gameplay","label":"Gameplay (volt)"},{"value":"news","label":"News (coral)"},{"value":"tech","label":"Tech (sky)"}]}
 ]'>
 <head>
@@ -37,6 +38,7 @@
     document.fonts.ready.then(() => {
       const v = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
       kind("#tag", v.kind || "gameplay");
+      document.getElementById("grp").style.transform = "translateY(" + (Number(v.shift) || 0) + "px)";  // e.g. 775 = under a 16:9 frame placed at y 450-1058
       document.getElementById("wall").innerHTML = wallMarkup("Pushpstation", 5, 70);
       document.getElementById("mark").innerHTML = markMarkup(140);
       fit("#name", 730);

@@ -15,5 +15,3 @@ Order used for the approved final:
 10. `run_*.ps1` - detached runners with markers (`run_orig.ps1` is the last full chain).
 
 Do NOT reuse: `music_*.py`, `demucs_sections.py`, `sections.py`, `mic_bleed.py`, `snd_test.py` (music removal the user rejected), `make_shorts*.py` (rejected Shorts; next time clip Shorts from the finished long video), `patch_final.py`, `render_cut.py` (one-off patches).
-
-Only this README is published; the scripts stay in the local skills folder (they hold personal paths).

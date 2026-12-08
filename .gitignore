@@ -26,3 +26,7 @@ skills/ps5-obs-setup/assets/known-good/
 !skills/faceless-vo-script/assets/examples/*/07-voice.m4a
 # HyperFrames render state (holds absolute local paths)
 .hyperframes/
+# the user's own face photo and AI portraits made from it (viral-thumbnail cutout poses) stay local
+skills/viral-thumbnail/assets/
+skills/viral-thumbnail/examples/*/*.png
+skills/viral-thumbnail/examples/*/*.jpg

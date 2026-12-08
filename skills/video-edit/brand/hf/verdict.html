@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"verdict","type":"enum","label":"Verdict","default":"C","options":[{"value":"C","label":"Confirmed"},{"value":"B","label":"Busted"},{"value":"H","label":"Half true"}]}
+]'>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <meta name="description" content="Pushpstation verdict stamp (CONFIRMED / BUSTED / HALF TRUE), right of centre, 2.4 s" />
+  <title>Pushpstation verdict stamp</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="brand.css" />
+  <style>
+    #stamp { position: absolute; left: 1060px; top: 330px; width: 760px; height: 220px; display: flex; align-items: center; justify-content: center; }
+    #box { padding: 18px 44px; border: 12px solid var(--color-shade); box-shadow: 12px 12px 0 var(--color-shade); }
+    #word { font-family: var(--font-display); font-weight: 900; font-size: 112px; text-transform: uppercase; white-space: nowrap; line-height: 1; }
+    .v-C #box { background: var(--color-volt); } .v-C #word { color: var(--color-on-volt); }
+    .v-B #box { background: var(--color-coral); } .v-B #word { color: var(--color-ink); }
+    .v-H #box { background: var(--color-sky); } .v-H #word { color: var(--color-on-volt); }
+    #pops > svg { position: absolute; left: 1410px; top: 410px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="verdict" data-start="0" data-duration="2.4" data-width="1920" data-height="1080">
+    <div id="grp" class="clip" data-start="0" data-duration="2.4" style="position:absolute;inset:0">
+      <div id="stamp"><div id="box"><div id="word"></div></div></div>
+      <div id="pops"></div>
+    </div>
+  </div>
+  <script src="brand.js"></script>
+  <script>
+    document.fonts.ready.then(() => {
+      const v = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+      const k = ["C", "B", "H"].includes(v.verdict) ? v.verdict : "C";
+      document.getElementById("root").classList.add("v-" + k);
+      document.getElementById("word").textContent = { C: "Confirmed", B: "Busted", H: "Half true" }[k];
+      document.getElementById("pops").innerHTML = ["triangle", "circle", "cross", "square"].map((s) => shapeSvg(s, 60)).join("");
+      const tl = gsap.timeline({ paused: true });
+      // slam: drops in big and turned, lands at -7 degrees with a small overshoot
+      tl.fromTo("#box", { scale: 2.4, rotation: -22, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, rotation: -7, opacity: 1, duration: 0.22, ease: "power4.in" }, 0);
+      tl.to("#box", { scale: 1.06, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.out" }, 0.22);
+      [[-330, -170], [320, -160], [340, 150], [-320, 160]].forEach(([dx, dy], i) => {
+        tl.fromTo(`#pops > svg:nth-child(${i + 1})`, { x: 0, y: 0, scale: 0.3, opacity: 1, rotation: 0 }, { x: dx, y: dy, scale: 1, rotation: 200, opacity: 0, duration: 0.7, ease: "power3.out", immediateRender: false }, 0.22);
+      });
+      tl.to("#box", { scale: 0.5, rotation: 8, opacity: 0, duration: 0.22, ease: "back.in(1.8)" }, 2.14);
+      window.__timelines["verdict"] = tl;
+    });
+  </script>
+</body>
+</html>

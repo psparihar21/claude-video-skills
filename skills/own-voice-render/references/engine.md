@@ -7,7 +7,7 @@ Read this when something is broken or the user wants to retrain. Not needed to r
 - **Model:** `ai4bharat/IndicF5` (F5-TTS DiT, 0.4B, MIT licence, gated on Hugging Face: the user accepted the terms on their own account).
 - **Fine-tune (v3, live):** trained on the user's own recordings: 426 clips, about 40 minutes. That is 144 Hinglish clips with Devanagari transcripts, the 101 original English clips (once with Latin text and once with a Devanagari transcript) and 80 newer English clips recorded with Devanagari transcripts. 2500 steps, 8-bit AdamW, learning rate 1e-5, micro-batch 1 with 4-step accumulation (fits in about 6 GB). Checkpoint: `C:/voice/hindi/ft3/step_2500.pt` (a `CFM` state dict loaded over the stock weights). The user compared it with v2 by ear and chose it. `ft2/step_2000.pt` (Hinglish plus Latin English only) is kept as a backup: set `checkpoint` in `config.json` to go back.
 - **Why not Qwen3-TTS:** it has no Hindi. Hinglish through it sounded like someone who could not speak Hindi. It is still installed in the `qwen3-tts` env but is not used here.
-- **Env:** `<your-indicf5-env>` (Python 3.10, torch 2.11 cu128, `transformers==4.49.0`).
+- **Env:** `%USERPROFILE%/miniconda3/envs/indicf5` (Python 3.10, torch 2.11 cu128, `transformers==4.49.0`).
 
 ## Why the pins exist
 

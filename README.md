@@ -118,6 +118,8 @@ These files are personal, so they are **not** in the repo. Create your own after
 | `~/.claude/skills/video-edit/RULES.md` | Your editing style + corrections | The repo ships a starter; it grows as you correct edits |
 | `~/.claude/skills/own-voice-render/config.json` + `voice/refs/` | Your Python env path and your own voice clips | Copy `config.example.json`; see `voice/refs/README.md` |
 | `~/.claude/skills/ps5-obs-setup/assets/known-good/` | Your OBS profile, scenes and camera link | Run `scripts/restore.ps1 -Snapshot` once your setup works |
+| `~/.claude/skills/viral-thumbnail/assets/` | Your face reference and the AI cover-art poses made from it | Follow "AI character" in `skills/viral-thumbnail/SKILL.md` (Canva) |
+| `~/.claude/skills/video-edit/brand/music/*.mp3` | CC BY music beds | Download the tracks named in `brand/music/CREDITS.txt` from incompetech.com |
 
 Paths in the docs are written as `%USERPROFILE%` / `~`. Channel-specific defaults (the Pushpstation name,
 Hinglish register, the PS5 hardware) are in the SKILL.md files; edit them for your channel.

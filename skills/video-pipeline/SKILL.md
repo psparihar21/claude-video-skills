@@ -41,6 +41,10 @@ Invoke it with the Skill tool (`video-edit`, `clipify`, `faceless-vo-script`, `o
 > **Gameplay pair shortcut:** a PS5 recording plus its `Vertical\` twin (same session) goes through `gameplay-longform-shorts`, which already contains Steps 1, 3 and 4 for that case.
 >
 > **Single horizontal story-game recording** (GTA 6 Ep 1 case): follow `references/channel-standard.md` sections 2-8 with `video-edit/scripts/gta6-ep1/` as the template (see its README.md). Whole episode kept, menus cut, original game sound, cold open + brand_wrap, Shorts clipped from the finished long video.
+>
+> **Long story chapter over several recordings, in parts** (GTA 6 Ch.3, approved 2026-12-08): channel standard with `video-edit/scripts/gta6-ch3/` as the template (README.md + edit-decision.md). Tightened to story + dialogue, 2 parts in 4K, 6 Shorts per part with unique covers, everything to post in one `Videos\<Game> <Ep> - Ready to Upload` folder for the user's review before any cleanup.
+>
+> **Myth / tips / "I tested X" commentary recording** (GTA 6 Myths, approved 2026-12-02): channel standard section 2b with `video-edit/scripts/myths/` as the template (see its README.md). Best takes only, proof shots kept whole, REPLAY over black, adaptive duck, MYTH #N cards + verdict stamps.
 
 ## Step 1: YouTube edit (`/video-edit`)
 
